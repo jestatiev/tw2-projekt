@@ -1,0 +1,49 @@
+import { formatDate } from '../../logic/format.js'
+
+// Stupci tablice kandidata. Zaglavlja i prikaz ćelija žive ovdje, a ne u stranici.
+export const buildColumns = ({ canEdit, onDelete }) => [
+  { key: 'candidateNumber', header: 'Broj', sortable: true, render: (row) => row.candidateNumber },
+  { key: 'fullName', header: 'Kandidat', sortable: true, render: (row) => row.fullName },
+  {
+    key: 'categoryCode',
+    header: 'Kategorija',
+    sortable: true,
+    render: (row) => (
+      <span className="badge text-bg-secondary" title={row.categoryName}>
+        {row.categoryCode}
+      </span>
+    ),
+  },
+  {
+    key: 'instructorName',
+    header: 'Instruktor',
+    sortable: true,
+    render: (row) => row.instructorName,
+  },
+  {
+    key: 'enrolledAt',
+    header: 'Upisan',
+    sortable: true,
+    render: (row) => formatDate(row.enrolledAt),
+  },
+  {
+    key: 'theoryPassed',
+    header: 'Teorija',
+    sortable: true,
+    render: (row) =>
+      row.theoryPassed ? (
+        <span className="badge text-bg-success">Položena</span>
+      ) : (
+        <span className="badge text-bg-warning">Nije položena</span>
+      ),
+  },
+  {
+    key: 'actions',
+    header: 'Radnje',
+    sortable: false,
+    render: (row) => (
+      <div className="d-flex flex-wrap gap-1">
+      </div>
+    ),
+  },
+]
