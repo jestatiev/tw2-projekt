@@ -1,9 +1,22 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
 import CandidateListPage from './pages/CandidateListPage.jsx'
+import Layout from './components/Layout.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import CandidateDetailPage from './pages/CandidateDetailPage.jsx'
 
+// Sve rute dijele zajednički raspored (Layout). Nepostojeća adresa završava na "*".
 export default function App() {
   return (
-    <main className="container py-4">
-      <CandidateListPage />
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Navigate to="/candidates" replace />} />
+        <Route path="candidates">
+          <Route index element={<CandidateListPage />} />
+          <Route path=":id" element={<CandidateDetailPage />}>
+          </Route>
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

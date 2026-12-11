@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { formatDate } from '../../logic/format.js'
 
 // Stupci tablice kandidata. Zaglavlja i prikaz ćelija žive ovdje, a ne u stranici.
@@ -43,6 +44,9 @@ export const buildColumns = ({ canEdit, onDelete }) => [
     sortable: false,
     render: (row) => (
       <div className="d-flex flex-wrap gap-1">
+        <Link className="btn btn-outline-primary btn-sm" to={`/candidates/${row.id}`}>
+          Detalji
+        </Link>
       </div>
     ),
   },
