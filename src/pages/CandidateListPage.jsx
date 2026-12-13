@@ -5,6 +5,7 @@ import StatusView from '../components/StatusView.jsx'
 import CandidateFilters from '../components/candidates/CandidateFilters.jsx'
 import CategorySummary from '../components/candidates/CategorySummary.jsx'
 import { buildColumns } from '../components/candidates/candidateColumns.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import { useCandidates } from '../hooks/useCandidates.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useLookups } from '../hooks/useLookups.js'
@@ -17,6 +18,7 @@ export default function CandidateListPage() {
   useDocumentTitle('Kandidati')
   const { rows, status: candidatesStatus, error: candidatesError, reload: reloadCandidates } = useCandidates()
   const { categories, status: lookupsStatus, error: lookupsError, reload: reloadLookups } = useLookups()
+  const { isAuthenticated } = useAuth()
 
   // Postavke prikaza (pretraga, filtri, sortiranje, stranica) žive samo u ovoj komponenti;
   // popis koji se prikazuje uvijek se izračunava iz njih i iz podataka u storeu.
@@ -24,7 +26,7 @@ export default function CandidateListPage() {
   const update = (patch) => setControls((previous) => ({ ...previous, ...patch }))
   const changeFilter = (patch) => update({ ...patch, page: 1 })
 
-  const canEdit = false
+  const canEdit = isAuthenticated
   const columns = useMemo(
     () => buildColumns({ canEdit }),
     [canEdit],

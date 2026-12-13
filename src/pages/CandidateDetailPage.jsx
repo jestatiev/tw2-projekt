@@ -1,5 +1,6 @@
 import { Link, Outlet, useParams } from 'react-router-dom'
 import StatusView from '../components/StatusView.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import { useCandidates } from '../hooks/useCandidates.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useLookups } from '../hooks/useLookups.js'
@@ -19,6 +20,7 @@ export default function CandidateDetailPage() {
   const { id } = useParams()
   const { rows, status: candidatesStatus, error: candidatesError, reload: reloadCandidates } = useCandidates()
   const { status: lookupsStatus, error: lookupsError, reload: reloadLookups } = useLookups()
+  const { isAuthenticated } = useAuth()
 
   const candidate = findById(rows, id)
   const status = combineStatuses(candidatesStatus, lookupsStatus)

@@ -1,10 +1,18 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth.js'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { user, isAuthenticated, signOut } = useAuth()
+  const navigate = useNavigate()
 
   const close = () => setOpen(false)
+  const handleSignOut = () => {
+    close()
+    signOut()
+    navigate('/candidates')
+  }
 
   return (
     <nav className="navbar navbar-expand-md navbar-dark bg-dark">
@@ -30,6 +38,20 @@ export default function Navbar() {
               </NavLink>
             </li>
           </ul>
+          <div className="d-flex align-items-center gap-2">
+            {isAuthenticated ? (
+              <>
+                <span className="navbar-text">{user?.name}</span>
+                <button type="button" className="btn btn-outline-light btn-sm" onClick={handleSignOut}>
+                  Odjava
+                </button>
+              </>
+            ) : (
+              <NavLink className="btn btn-outline-light btn-sm" to="/login" onClick={close}>
+                Prijava
+              </NavLink>
+            )}
+          </div>
         </div>
       </div>
     </nav>

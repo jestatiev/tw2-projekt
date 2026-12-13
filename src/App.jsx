@@ -3,6 +3,8 @@ import CandidateListPage from './pages/CandidateListPage.jsx'
 import Layout from './components/Layout.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import CandidateDetailPage from './pages/CandidateDetailPage.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import LoginPage from './pages/LoginPage.jsx'
 
 // Sve rute dijele zajednički raspored (Layout). Nepostojeća adresa završava na "*".
 export default function App() {
@@ -10,6 +12,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/candidates" replace />} />
+        <Route path="login" element={<LoginPage />} />
         <Route path="candidates">
           <Route index element={<CandidateListPage />} />
           <Route path=":id" element={<CandidateDetailPage />}>
