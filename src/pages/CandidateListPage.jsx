@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import DataTable from '../components/DataTable.jsx'
 import Pagination from '../components/Pagination.jsx'
 import StatusView from '../components/StatusView.jsx'
@@ -7,18 +10,21 @@ import CategorySummary from '../components/candidates/CategorySummary.jsx'
 import { buildColumns } from '../components/candidates/candidateColumns.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import { useCandidates } from '../hooks/useCandidates.js'
+import { useConfirmAction } from '../hooks/useConfirmAction.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useLookups } from '../hooks/useLookups.js'
 import { DEFAULT_CONTROLS, countByCategory, processRows } from '../logic/candidates.js'
 import { PER_PAGE_OPTIONS } from '../logic/pagination.js'
 import { nextSortState } from '../logic/sorting.js'
 import { combineStatuses } from '../logic/status.js'
+import { removeCandidate } from '../store/candidatesSlice.js'
 
 export default function CandidateListPage() {
   useDocumentTitle('Kandidati')
   const { rows, status: candidatesStatus, error: candidatesError, reload: reloadCandidates } = useCandidates()
   const { categories, status: lookupsStatus, error: lookupsError, reload: reloadLookups } = useLookups()
   const { isAuthenticated } = useAuth()
+  const dispatch = useDispatch()
 
   // Postavke prikaza (pretraga, filtri, sortiranje, stranica) žive samo u ovoj komponenti;
   // popis koji se prikazuje uvijek se izračunava iz njih i iz podataka u storeu.
@@ -27,9 +33,10 @@ export default function CandidateListPage() {
   const changeFilter = (patch) => update({ ...patch, page: 1 })
 
   const canEdit = isAuthenticated
+  const confirmDelete = useConfirmAction((row) => dispatch(removeCandidate(row.id)).unwrap())
   const columns = useMemo(
-    () => buildColumns({ canEdit }),
-    [canEdit],
+    () => buildColumns({ canEdit, onDelete: confirmDelete.ask }),
+    [canEdit, confirmDelete.ask],
   )
 
   const status = combineStatuses(candidatesStatus, lookupsStatus)
@@ -45,6 +52,11 @@ export default function CandidateListPage() {
     <>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 className="h3 mb-0">Kandidati</h1>
+        {canEdit && (
+          <Link className="btn btn-primary" to="/candidates/new">
+            Novi kandidat
+          </Link>
+        )}
       </div>
 
       <StatusView
@@ -102,6 +114,17 @@ export default function CandidateListPage() {
         )}
       </StatusView>
 
+      <ConfirmDialog
+        open={Boolean(confirmDelete.target)}
+        title="Brisanje kandidata"
+        confirmLabel="Obriši"
+        busy={confirmDelete.busy}
+        error={confirmDelete.error}
+        onConfirm={confirmDelete.confirm}
+        onCancel={confirmDelete.cancel}
+      >
+        Želite li obrisati kandidata <strong>{confirmDelete.target?.fullName}</strong>? Brišu se i sve njegove vožnje.
+      </ConfirmDialog>
     </>
   )
 }

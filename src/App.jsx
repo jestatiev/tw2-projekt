@@ -5,6 +5,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import CandidateDetailPage from './pages/CandidateDetailPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import CandidateFormPage from './pages/CandidateFormPage.jsx'
 
 // Sve rute dijele zajednički raspored (Layout). Nepostojeća adresa završava na "*".
 export default function App() {
@@ -15,6 +16,10 @@ export default function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="candidates">
           <Route index element={<CandidateListPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="new" element={<CandidateFormPage />} />
+            <Route path=":id/edit" element={<CandidateFormPage />} />
+          </Route>
           <Route path=":id" element={<CandidateDetailPage />}>
           </Route>
         </Route>

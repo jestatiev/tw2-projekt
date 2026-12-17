@@ -47,6 +47,16 @@ export const buildColumns = ({ canEdit, onDelete }) => [
         <Link className="btn btn-outline-primary btn-sm" to={`/candidates/${row.id}`}>
           Detalji
         </Link>
+        {canEdit && (
+          <>
+            <Link className="btn btn-outline-secondary btn-sm" to={`/candidates/${row.id}/edit`}>
+              Uredi
+            </Link>
+            <button type="button" className="btn btn-outline-danger btn-sm" onClick={() => onDelete(row)}>
+              Obriši
+            </button>
+          </>
+        )}
       </div>
     ),
   },

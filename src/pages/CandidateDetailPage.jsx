@@ -53,6 +53,11 @@ export default function CandidateDetailPage() {
                   </h1>
                   <span className="text-muted">{candidate.candidateNumber}</span>
                 </div>
+                {isAuthenticated && (
+                  <Link className="btn btn-outline-secondary" to={`/candidates/${candidate.id}/edit`}>
+                    Uredi kandidata
+                  </Link>
+                )}
               </div>
               <dl className="row gy-3 mb-0">
                 <Detail label="Kategorija">
