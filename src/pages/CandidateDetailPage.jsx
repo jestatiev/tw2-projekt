@@ -71,6 +71,7 @@ export default function CandidateDetailPage() {
                 <Detail label="Ispit iz propisa">{candidate.theoryPassed ? 'Položen' : 'Nije položen'}</Detail>
               </dl>
             </section>
+            <Outlet context={{ candidate }} />
           </>
         )}
       </StatusView>

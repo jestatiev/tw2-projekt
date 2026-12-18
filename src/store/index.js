@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import candidatesReducer from './candidatesSlice.js'
 import lookupsReducer from './lookupsSlice.js'
 import authReducer from './authSlice.js'
+import lessonsReducer from './lessonsSlice.js'
 import { clearAuth, saveAuth } from '../services/storage.js'
 
 export const store = configureStore({
@@ -9,6 +10,7 @@ export const store = configureStore({
     candidates: candidatesReducer,
     lookups: lookupsReducer,
     auth: authReducer,
+    lessons: lessonsReducer,
   },
 })
 
