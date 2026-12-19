@@ -19,12 +19,14 @@ export const buildColumns = ({ canEdit, onDelete }) => [
     key: 'instructorName',
     header: 'Instruktor',
     sortable: true,
+    className: 'd-none d-md-table-cell',
     render: (row) => row.instructorName,
   },
   {
     key: 'enrolledAt',
     header: 'Upisan',
     sortable: true,
+    className: 'd-none d-sm-table-cell',
     render: (row) => formatDate(row.enrolledAt),
   },
   {

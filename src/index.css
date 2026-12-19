@@ -16,6 +16,33 @@ body {
   text-decoration: underline;
 }
 
+/* Vidljiv fokus za navigaciju tipkovnicom */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.sort-button:focus-visible {
+  outline: 3px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Na uskim zaslonima tablica ostaje čitljiva, a gumbi se lako pogađaju */
+@media (max-width: 575.98px) {
+  .table td,
+  .table th {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-sm {
+    padding: 0.4rem 0.6rem;
+  }
+}
 
 .confirm-dialog {
   border: 0;
